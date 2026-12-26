@@ -211,7 +211,13 @@ function readSettings_() {
   for (var i = 0; i < rows.length; i++) {
     var key = String(rows[i].key || '').trim();
     if (!key) continue;
-    out[key] = String(rows[i].value === undefined || rows[i].value === null ? '' : rows[i].value);
+    var val = rows[i].value;
+    if (val instanceof Date) {
+      // 시트가 날짜로 자동 변환한 값(예: retreatStart)은 YYYY-MM-DD 로 돌려준다.
+      out[key] = Utilities.formatDate(val, TZ, 'yyyy-MM-dd');
+    } else {
+      out[key] = String(val === undefined || val === null ? '' : val);
+    }
   }
   return out;
 }
