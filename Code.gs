@@ -364,6 +364,16 @@ function ensureFolder_() {
 
 /* ─────────────────────────  목록  ───────────────────────── */
 
+function fmtTime_(v) {
+  if (v instanceof Date) {
+    try {
+      // 시트가 시간으로 자동 변환한 값(1899-12-30 기준)은 'h:mm a' 로 돌려준다.
+      return Utilities.formatDate(v, TZ, 'h:mm a');
+    } catch (e) {}
+  }
+  return String(v === undefined || v === null ? '' : v);
+}
+
 function readSessions_() {
   var rows = readObjects_(SESSIONS_SHEET, SESSION_HEADERS);
   var out = [];
@@ -376,7 +386,7 @@ function readSessions_() {
       day: String(Number(r.day) || 1),
       order: Number(r.order) || (i + 1),
       label: String(r.label || ''),
-      timeLabel: String(r.timeLabel || '')
+      timeLabel: fmtTime_(r.timeLabel)
     });
   }
   out.sort(function (a, b) {
@@ -404,7 +414,7 @@ function readMedia_(includeHidden) {
       id: id,
       day: String(Number(r.day) || 1),
       session: String(r.session || ''),
-      timeLabel: String(r.timeLabel || ''),
+      timeLabel: fmtTime_(r.timeLabel),
       type: String(r.type || 'photo'),
       caption: String(r.caption || ''),
       uploader: String(r.uploader || ''),
