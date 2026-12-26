@@ -498,12 +498,14 @@ function list_(params) {
   }
 
   var m = meta_();
+  var pub = publicSettings_(settings);
+  if (admin) pub.parentPin = String(settings.parentPin === undefined || settings.parentPin === null ? '' : settings.parentPin);
   return {
     ok: true,
     needsParentPin: false,
     hasParentPin: needPin,
     isAdmin: admin,
-    settings: publicSettings_(settings),
+    settings: pub,
     sessions: readSessions_(),
     media: readMedia_(false),
     meta: m
