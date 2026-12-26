@@ -7,7 +7,7 @@
  *  - Sessions : id | day | order | label | timeLabel
  *  - Settings : key | value
  *               (retreatTitle, retreatDates, retreatLocation, parentPin, bannerNote,
- *                retreatStart, retreatEnd)
+ *                retreatStart, retreatEnd, adminPin — adminPin 은 시트에만 두고 API 로 내보내지 않음)
  * 드라이브 폴더: KYSPC_수련회갤러리 (링크가 있는 사람은 보기 가능)
  *
  * API (GET · POST 모두 지원, GET 에 callback=함수명 을 주면 JSONP)
@@ -245,6 +245,15 @@ function getAdminPin_() {
     var prop = PropertiesService.getScriptProperties().getProperty('ADMIN_PIN');
     if (prop) return prop;
   } catch (e) {}
+  try {
+    var rows = readObjects_(SETTINGS_SHEET, SETTINGS_HEADERS);
+    for (var i = 0; i < rows.length; i++) {
+      if (String(rows[i].key).trim() === 'adminPin') {
+        var v = String(rows[i].value === undefined || rows[i].value === null ? '' : rows[i].value).trim();
+        if (v && v !== 'ADMIN_PIN_HERE') return v;
+      }
+    }
+  } catch (e2) {}
   return DEFAULT_ADMIN_PIN;
 }
 
